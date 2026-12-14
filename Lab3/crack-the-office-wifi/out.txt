@@ -1,0 +1,54 @@
+hashcat (v8.0.0) starting
+
+CUDA API (CUDA 13.5)
+====================
+* Device #01: NVIDIA GeForce RTX 3060, 11136/11922 MB, 28MCU
+
+OpenCL API (OpenCL 3.0 CUDA 13.5.41) - Platform #1 [NVIDIA Corporation]
+=======================================================================
+* Device #02: NVIDIA GeForce RTX 3060, skipped
+
+Minimum password length supported by kernel: 8
+Maximum password length supported by kernel: 63
+Minimum salt length supported by kernel: 0
+Maximum salt length supported by kernel: 256
+
+Hashes: 4 digests; 4 unique digests, 2 unique salts
+Bitmaps: 13 bits, 8192 entries, 0x00001fff mask, 32768 bytes
+
+Optimizers applied:
+* Zero-Byte
+* Brute-Force
+* Slow-Hash-SIMD-LOOP
+
+Watchdog: Temperature abort trigger set to 90c
+
+Host memory allocated for this attack: 660 MB (57510 MB free)
+
+WPA*02*e9c422bcc1f4d0fc91e6abd6de7addb2*001a1eb8588a*8c8590decea3*41636d652d57694669*1208ca3df206baca42ff9954d97c415710af0e90bc6086d306bb6fa605e727ff*0203007502010a00000000000000000001b7fb53ac7da3f579df89fe36f6e33b2d9d852f81a44e1258e5a94bea7716e49e000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001630140100000fac040100000fac040100000fac020000*80:Acme445456
+WPA*02*aacb3fb56deca829a8e74b043348bc36*001a1eb8588a*3c22fbdf3e43*41636d652d57694669*15e206db151ff4d4e240baae8653e6519d0ce55bb31aa21043016ccd2cb2402b*0203007502010a00000000000000000001af58f37d5b545f96bcd80f09b92a518940febf1ed83c1871c7a79f3306de21c5000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001630140100000fac040100000fac040100000fac020000*82:Acme757150
+WPA*02*363c67623d317ecd417f3712083b40d9*001a1eb8588a*8c8590500450*41636d652d57694669*b689deb3e5e1c5f9bd728bff786b42e4dac6f1d8cb73d5fd07c22a9fc3f55a59*0203007502010a0000000000000000000136ab7d834206a20cb08f7ea80ab0788a69c6fe6d8e1432adbaf02c71a815074d000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001630140100000fac040100000fac040100000fac020000*82:Acme757150
+Approaching final keyspace - workload adjusted.
+
+
+Session..........: hashcat
+Status...........: Exhausted
+Hash.Mode........: 22000 (WPA-PBKDF2-PMKID+EAPOL)
+Hash.Target......: ./hash
+Time.Started.....: Tue Dec  8 11:47:05 2026 (3 secs)
+Time.Estimated...: Tue Dec  8 11:47:08 2026 (0 secs)
+Kernel.Feature...: Pure Kernel (password length 8-63 bytes)
+Guess.Mask.......: Acme?d?d?d?d?d?d [10]
+Guess.Queue......: 1/1 (100.00%)
+Speed.#01........:   386.5 kH/s (87.73ms) @ Accel:84 Loops:1024 Thr:64 Vec:1
+Recovered........: 3/4 (75.00%) Digests (total), 3/4 (75.00%) Digests (new), 1/2 (50.00%) Salts
+Progress.........: 2000000/2000000 (100.00%)
+Rejected.........: 0/2000000 (0.00%)
+Restore.Point....: 1000000/1000000 (100.00%), Salt:2/2, Iterations:4095
+Restore.Sub......: #01:0/0
+Candidate.Engine.: Device Generator
+Candidates.#01...: Acme530697 -> Acme739738
+Hardware.Mon.#01.: Temp: 51c Fan:  0% Util: 71% Core:1942MHz Mem:7301MHz Bus:16
+
+Started: Tue Dec  8 11:46:51 2026
+Stopped: Tue Dec  8 11:47:08 2026

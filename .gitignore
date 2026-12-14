@@ -1,0 +1,5 @@
+*.pdf
+*.venv
+.idea/
+__pycache__/
+Lab1/onion/onion

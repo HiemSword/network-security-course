@@ -1,0 +1,22 @@
+Key reinstallation
+✕
+
+In 2017 Mathy Vanhoef showed that almost every WPA2 client could be tricked into reinstalling a key already in use (KRACK, Key Reinstallation Attack). This capture of Acme-WiFi (WPA2-Personal, channel 6) was taken while an attacker ran it against an employee's phone. The passphrase is long and random: don't try to crack it.
+
+Before the attack the employee uploaded to the intranet the company's public expense form (expense-form.txt, in the attachments together with your capture). After the attack they logged in. Read their password: it is the flag netsec{...}.
+Technique: nonce reuse in CCMP
+
+    After the 4-way handshake each frame is encrypted with CCMP: AES in counter mode, whose keystream depends on the key (TK), the transmitter address and the frame's 48-bit packet number (PN). The PN starts at 1 when the key is installed and must never repeat.
+    Message 3 of the handshake installs the key. If the AP does not get message 4, it retransmits message 3, and a vulnerable client installs the same key again, resetting its PN. The attacker, in the middle, replays message 3 on purpose.
+    From then on the client's frames reuse PNs, and so keystreams, of earlier frames. For two frames with the same keystream C1 ⊕ C2 = P1 ⊕ P2: knowing P1 gives P2.
+    An encrypted frame body is: CCMP header (8 bytes, holding the PN), then the encrypted LLC/SNAP header (8), IPv4 (20) and TCP (20) headers, the TCP payload, and an 8-byte MIC.
+
+Beware: not every pair of frames with the same PN is useful.
+
+Useful Wireshark fields: wlan.ta, wlan.ccmp.extiv (the PN), wlan.fc.protected, wlan.fc.retry, eapol, wlan_rsna_eapol.keydes.replay_counter, data.data, frame.len. Export the encrypted bodies with tshark -T fields or read them with scapy, and do the XOR in Python.
+
+References:
+
+    M. Vanhoef, F. Piessens, Key Reinstallation Attacks: Forcing Nonce Reuse in WPA2, CCS 2017: https://www.krackattacks.com/
+    IEEE 802.11-2020, §12.5.3 CTR with CBC-MAC Protocol (CCMP).
+

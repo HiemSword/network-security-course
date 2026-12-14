@@ -1,0 +1,34 @@
+{
+    debug
+    log default {
+        level DEBUG
+    }
+
+    servers :4433 {
+        protocols h1 h2 h3
+    }
+}
+
+
+server.netsec.lab:4433, :4433 {
+    tls internal
+    header Alt-Svc `h3=":4433"`
+
+    log {
+        output stdout
+        format json
+        level DEBUG
+    }
+
+    handle / {
+        respond 200
+    }
+
+    handle /proto* {
+        respond "{http.request.proto_name}"
+    }
+
+    handle /hash {
+        reverse_proxy http://host.docker.internal:8080
+    }
+}

@@ -1,0 +1,7 @@
+DataDirectory ./onion/data
+HiddenServiceDir ./onion/service
+HiddenServiceVersion 3
+HiddenServicePort 80 127.0.0.1:8191
+
+SocksPort 127.0.0.1:9050
+Log notice stdout
